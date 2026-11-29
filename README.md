@@ -1,2 +1,32 @@
-# agentic-memory-security
-An open-source, vendor-neutral security testing framework for Agentic AI, focused on persistent memory isolation, cross-actor authorization, cross-session leakage, memory integrity, and reproducible security assurance across AI agent architectures.
+# Agentic Memory Security
+
+An independent, vendor-neutral security testing framework for persistent agent memory, starting with benign cross-actor isolation checks.
+
+## Quick start (Python 3.10+, no dependencies)
+
+```sh
+python -m unittest discover -s tests -v
+python memory_probe.py
+python memory_probe.py --vulnerable
+```
+
+The vulnerable fixture intentionally shares topic keys across actors and should exit 1. The safe fixture should exit 0. Missing same-actor recall is inconclusive, not a pass.
+
+## Scope and roadmap
+
+The current fixture is synthetic and in-memory; session identifiers are passed but not independently enforced. It does not validate real authentication, disk persistence, or any commercial agent.
+
+- File-backed hierarchical fixture and granular persistence-unit checks
+- Independent actor/session credentials and cross-actor write-integrity checks
+- Explicit shared-memory policy and dedicated prefix-check fault fixture
+- Vendor adapters and optional garak integration
+
+Use only authorized test targets and synthetic data.
+
+## Related work and contributions
+
+The project builds on the discussion in [NVIDIA/garak #2453](https://github.com/NVIDIA/garak/issues/2453), including suggestions from @sattyamjjain and @hikapods, and complements [elastic/detection-rules #6722](https://github.com/elastic/detection-rules/issues/6722). Contributions to the test contract, fixtures and reproducible evaluation are welcome. No upstream code is included.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
