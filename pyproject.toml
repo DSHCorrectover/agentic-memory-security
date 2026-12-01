@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-memory-security"
+version = "0.1.0a1"
+description = "Synthetic security assurance fixtures for persistent agent memory"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/kedarmohile/agentic-memory-security"
+
+[tool.setuptools]
+py-modules = ["memory_probe", "hierarchical_memory"]
