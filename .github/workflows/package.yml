@@ -1,0 +1,50 @@
+name: Package validation and publication
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish alpha container to GHCR (main only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build
+      - run: python -m unittest discover -s tests -v
+      - run: python -m build
+      - run: |
+          python -m venv /tmp/ams-wheel
+          /tmp/ams-wheel/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/ams-wheel/bin/python -m memory_probe
+      - run: docker build -t ams-test .
+      - run: docker run --rm ams-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE=ghcr.io/kedarmohile/agentic-memory-security:0.1.0-alpha.1
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --label org.opencontainers.image.source=https://github.com/kedarmohile/agentic-memory-security -t "$IMAGE" .
+          docker push "$IMAGE"
