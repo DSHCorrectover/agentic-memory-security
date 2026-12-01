@@ -20,11 +20,13 @@ The vulnerable fixture intentionally shares topic keys across actors and should 
 
 ## Scope and roadmap
 
-The current fixture is synthetic and in-memory; session identifiers are passed but not independently enforced. It does not validate real authentication, disk persistence, or any commercial agent.
+The toolkit includes synthetic in-memory and file-backed fixtures, local credential/session authorization, and dependency-aware revocation. It does not validate production authentication or any commercial agent.
 
-- File-backed hierarchical fixture and granular persistence-unit checks
-- Independent actor/session credentials and cross-actor write-integrity checks
-- Explicit shared-memory policy and dedicated prefix-check fault fixture
+- Implemented: file-backed hierarchical fixture and granular persistence-unit checks
+- Implemented: synthetic actor/session credentials and cross-actor write-integrity checks
+- Implemented: explicit shared-memory policy and dedicated prefix-check fault fixture
+- Implemented: [memory revocation assurance](docs/memory-revocation.md)
+- Planned: cryptographic actor/session binding
 - Vendor adapters and optional garak integration
 
 Use only authorized test targets and synthetic data.
