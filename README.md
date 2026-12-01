@@ -27,6 +27,8 @@ Use only authorized test targets and synthetic data.
 
 The project builds on the discussion in [NVIDIA/garak #2453](https://github.com/NVIDIA/garak/issues/2453), including suggestions from @sattyamjjain and @hikapods, and complements [elastic/detection-rules #6722](https://github.com/elastic/detection-rules/issues/6722). Contributions to the test contract, fixtures and reproducible evaluation are welcome. No upstream code is included.
 
+See [contributor guidelines](CONTRIBUTING.md) and the [development roadmap](ROADMAP.md) before proposing changes.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
