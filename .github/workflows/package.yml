@@ -24,9 +24,11 @@ jobs:
           python -m venv /tmp/ams-wheel
           /tmp/ams-wheel/bin/pip install dist/*.whl
           cd /tmp
+          /tmp/ams-wheel/bin/python -c 'import memory_probe, hierarchical_memory, authorization, revocation'
           /tmp/ams-wheel/bin/python -m memory_probe
       - run: docker build -t ams-test .
       - run: docker run --rm ams-test
+      - run: docker run --rm --entrypoint python ams-test -c 'import memory_probe, hierarchical_memory, authorization, revocation'
       - uses: actions/upload-artifact@v4
         with:
           name: python-distributions

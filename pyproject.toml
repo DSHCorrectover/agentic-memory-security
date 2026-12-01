@@ -15,4 +15,4 @@ dependencies = []
 Repository = "https://github.com/kedarmohile/agentic-memory-security"
 
 [tool.setuptools]
-py-modules = ["memory_probe", "hierarchical_memory"]
+py-modules = ["memory_probe", "hierarchical_memory", "authorization", "revocation"]
